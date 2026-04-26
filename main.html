@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Maharaja Mango – Premium Indian Mangoes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C8922A;
+  --gold2: #E8B84B;
+  --gold3: #F5D98B;
+  --deep: #0E0800;
+  --dark: #1C1000;
+  --mid: #2A1800;
+  --mango: #FF8C00;
+  --mango2: #FFA500;
+  --cream: #FFF8EC;
+  --green: #1B5E20;
+  --green2: #2E7D32;
+  --muted: #8B7355;
+  --muted2: rgba(255,248,236,0.6);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--deep);color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+
+/* ─── TICKER ─── */
+.ticker-wrap{background:linear-gradient(90deg,var(--green),var(--green2));padding:0.5rem 0;overflow:hidden;position:relative;z-index:200;}
+.ticker{display:flex;animation:ticker 28s linear infinite;white-space:nowrap;}
+.ticker span{font-size:0.72rem;letter-spacing:0.18em;color:#fff;padding:0 2.5rem;text-transform:uppercase;font-weight:500;}
+.ticker span::before{content:'🥭  ';}
+@keyframes ticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:1.6rem;left:50%;transform:translateX(-50%);
+  z-index:100;padding:0.85rem 2.5rem;
+  display:flex;align-items:center;gap:3rem;
+  background:rgba(14,8,0,0.85);
+  border:1px solid rgba(200,146,42,0.25);
+  backdrop-filter:blur(12px);
+  width:min(900px,94vw);justify-content:space-between;
+}
+.nav-logo{display:flex;align-items:center;gap:0.6rem;text-decoration:none;}
+.nav-logo .crown{font-size:1.3rem;}
+.nav-logo span{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--gold);letter-spacing:0.04em;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;transition:color .3s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{padding:0.55rem 1.4rem;background:linear-gradient(135deg,var(--gold),var(--mango));color:var(--deep);font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;transition:all .3s;}
+.nav-cta:hover{opacity:0.85;transform:translateY(-1px);}
+@media(max-width:700px){.nav-links{display:none;}.nav-cta{display:none;} nav{padding:.75rem 1.5rem;gap:1rem;}}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;position:relative;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow:hidden;padding-top:5rem;
+  background:radial-gradient(ellipse 100% 70% at 50% 30%, #3A1E00 0%, #1C1000 55%, #0E0800 100%);
+}
+.hero-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.particle{position:absolute;font-size:1.5rem;opacity:0;animation:drift var(--dur,8s) var(--delay,0s) ease-in-out infinite;}
+@keyframes drift{0%{opacity:0;transform:translateY(100vh) rotate(0deg);}20%{opacity:.25;}80%{opacity:.15;}100%{opacity:0;transform:translateY(-10vh) rotate(360deg);}}
+
+.hero-glow{position:absolute;width:700px;height:700px;background:radial-gradient(circle,rgba(255,140,0,.2) 0%,rgba(200,146,42,.07) 45%,transparent 70%);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-55%);animation:breathe 5s ease-in-out infinite;}
+@keyframes breathe{0%,100%{opacity:.6;transform:translate(-50%,-55%) scale(1);}50%{opacity:1;transform:translate(-50%,-55%) scale(1.12);}}
+
+.rings{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(200,146,42,.1);animation:pulse-ring 7s ease-in-out infinite;}
+.ring:nth-child(1){width:300px;height:300px;}
+.ring:nth-child(2){width:520px;height:520px;animation-delay:.9s;border-color:rgba(200,146,42,.07);}
+.ring:nth-child(3){width:760px;height:760px;animation-delay:1.8s;border-color:rgba(200,146,42,.04);}
+.ring:nth-child(4){width:1020px;height:1020px;animation-delay:2.7s;border-color:rgba(200,146,42,.02);}
+@keyframes pulse-ring{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
+
+.crown-badge{
+  position:relative;z-index:2;
+  font-size:3rem;margin-bottom:.8rem;
+  animation:float-crown 4s ease-in-out infinite;
+  filter:drop-shadow(0 0 30px rgba(255,140,0,.7));
+}
+@keyframes float-crown{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+
+.hero-eyebrow{
+  font-size:.65rem;letter-spacing:.45em;color:var(--gold2);text-transform:uppercase;
+  margin-bottom:1rem;position:relative;z-index:2;
+  opacity:0;animation:fadeUp .8s .3s forwards;
+}
+.hero-title{
+  font-family:'Playfair Display',serif;font-size:clamp(3rem,9vw,6.5rem);
+  font-weight:900;line-height:.95;text-align:center;
+  position:relative;z-index:2;opacity:0;animation:fadeUp .9s .5s forwards;
+}
+.hero-title .line1{display:block;font-style:italic;color:var(--cream);}
+.hero-title .line2{
+  display:block;
+  background:linear-gradient(130deg,var(--gold3),var(--mango2),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-title .line3{
+  display:block;font-size:.32em;letter-spacing:.35em;
+  color:var(--muted);font-style:normal;font-weight:400;
+  -webkit-text-fill-color:var(--muted);margin-top:.5em;
+}
+
+.hero-tagline{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,2.5vw,1.35rem);font-weight:300;
+  color:var(--muted2);text-align:center;max-width:480px;line-height:1.8;margin-top:1.5rem;
+  position:relative;z-index:2;opacity:0;animation:fadeUp .8s .8s forwards;
+}
+
+.hero-flags{
+  display:flex;align-items:center;gap:1rem;margin-top:1.5rem;
+  position:relative;z-index:2;opacity:0;animation:fadeUp .8s 1s forwards;
+  flex-wrap:wrap;justify-content:center;
+}
+.flag-chip{
+  display:flex;align-items:center;gap:.4rem;
+  padding:.4rem .9rem;border:1px solid rgba(200,146,42,.2);
+  font-size:.75rem;color:var(--muted2);letter-spacing:.05em;
+  background:rgba(200,146,42,.05);
+}
+.flag-chip span{font-size:1.1rem;}
+
+.hero-btns{
+  display:flex;gap:1rem;margin-top:2.5rem;flex-wrap:wrap;justify-content:center;
+  position:relative;z-index:2;opacity:0;animation:fadeUp .8s 1.2s forwards;
+}
+.btn-gold{
+  padding:.9rem 2.4rem;background:linear-gradient(135deg,var(--gold),var(--mango));
+  color:var(--deep);font-size:.82rem;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;
+  transition:all .3s;display:inline-block;
+}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 14px 45px rgba(255,140,0,.4);}
+.btn-ghost{
+  padding:.9rem 2.4rem;background:transparent;color:var(--gold2);
+  font-size:.82rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;border:1px solid rgba(200,146,42,.35);cursor:pointer;
+  transition:all .3s;display:inline-block;
+}
+.btn-ghost:hover{border-color:var(--gold);background:rgba(200,146,42,.08);transform:translateY(-3px);}
+
+.scroll-cue{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;z-index:2;
+  opacity:0;animation:fadeUp .8s 1.6s forwards;
+}
+.scroll-cue p{font-size:.6rem;letter-spacing:.25em;color:var(--muted);text-transform:uppercase;}
+.scroll-bar{width:1px;height:45px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollbar 2.2s ease-in-out infinite;}
+@keyframes scrollbar{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}51%{transform:scaleY(1);transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+
+/* ─── ANNOUNCE BANNER ─── */
+.announce{
+  background:linear-gradient(135deg,var(--green),#1a7a1e);
+  padding:2.5rem 2rem;text-align:center;
+  border-top:2px solid rgba(255,255,255,.1);
+  border-bottom:2px solid rgba(255,255,255,.1);
+}
+.announce h2{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,4vw,2.5rem);font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:.05em;}
+.announce p{font-size:.9rem;color:rgba(255,255,255,.8);margin-top:.5rem;letter-spacing:.1em;}
+.announce .varieties-pill{
+  display:inline-flex;align-items:center;gap:.8rem;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);
+  padding:.6rem 1.6rem;margin-top:1.2rem;font-family:'Playfair Display',serif;
+  font-style:italic;font-size:1.2rem;color:#fff;
+}
+
+/* ─── SECTION BASE ─── */
+.wrap{max-width:1200px;margin:0 auto;padding:0 2rem;}
+section{padding:6rem 0;}
+.sec-label{font-size:.62rem;letter-spacing:.42em;color:var(--gold);text-transform:uppercase;margin-bottom:.9rem;display:flex;align-items:center;gap:.9rem;}
+.sec-label::before{content:'';width:28px;height:1px;background:var(--gold);}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.15;margin-bottom:1.5rem;}
+
+/* ─── VARIETIES ─── */
+.vars-bg{background:linear-gradient(180deg,var(--deep) 0%,#0a0600 50%,var(--deep) 100%);padding:6rem 0;position:relative;overflow:hidden;}
+.vars-bg::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:900px;height:500px;background:radial-gradient(ellipse,rgba(255,140,0,.07) 0%,transparent 65%);pointer-events:none;}
+.vars-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:rgba(200,146,42,.15);border:1px solid rgba(200,146,42,.15);margin-top:3rem;}
+@media(max-width:600px){.vars-grid{grid-template-columns:1fr;}}
+.var-card{
+  background:var(--dark);padding:3rem 2.5rem;position:relative;overflow:hidden;
+  transition:background .4s;cursor:default;
+}
+.var-card:hover{background:#251400;}
+.var-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform .4s;}
+.var-card:hover::after{transform:scaleX(1);}
+.var-card.featured{grid-column:span 2;}
+@media(max-width:600px){.var-card.featured{grid-column:span 1;}}
+.var-badge{display:inline-block;padding:.25rem .7rem;background:linear-gradient(135deg,var(--green),var(--green2));font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;margin-bottom:1.2rem;}
+.var-badge.premium{background:linear-gradient(135deg,var(--gold),var(--mango));}
+.var-emoji{font-size:2.8rem;margin-bottom:.8rem;display:block;}
+.var-name{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--gold2);margin-bottom:.25rem;}
+.var-origin{font-size:.65rem;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:1rem;}
+.var-desc{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--muted2);line-height:1.8;margin-bottom:1.2rem;}
+.var-tags{display:flex;gap:.5rem;flex-wrap:wrap;}
+.tag{font-size:.65rem;padding:.25rem .7rem;border:1px solid rgba(200,146,42,.25);color:var(--muted);letter-spacing:.1em;}
+
+/* ─── MARKETS ─── */
+.markets-section{background:var(--mid);padding:5rem 0;position:relative;overflow:hidden;}
+.markets-section::before{content:'WORLDWIDE';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Playfair Display',serif;font-size:clamp(6rem,16vw,13rem);font-weight:900;color:rgba(200,146,42,.04);white-space:nowrap;pointer-events:none;letter-spacing:.1em;}
+.markets-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+@media(max-width:700px){.markets-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:400px){.markets-grid{grid-template-columns:1fr;}}
+.market-card{
+  padding:2rem 1.5rem;text-align:center;
+  border:1px solid rgba(200,146,42,.18);
+  background:rgba(200,146,42,.04);
+  transition:all .3s;
+}
+.market-card:hover{background:rgba(200,146,42,.09);border-color:var(--gold);transform:translateY(-4px);}
+.market-flag{font-size:2.8rem;margin-bottom:.7rem;display:block;}
+.market-name{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--gold2);margin-bottom:.3rem;}
+.market-detail{font-size:.75rem;color:var(--muted);letter-spacing:.1em;}
+
+/* ─── INFO STRIP ─── */
+.strip{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:linear-gradient(135deg,var(--green),#1a7a1e);
+}
+@media(max-width:700px){.strip{grid-template-columns:repeat(2,1fr);}}
+.strip-item{padding:2.5rem 1.5rem;text-align:center;border-right:1px solid rgba(255,255,255,.12);}
+.strip-item:last-child{border-right:none;}
+.strip-icon{font-size:2rem;margin-bottom:.6rem;display:block;}
+.strip-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:#fff;line-height:1;}
+.strip-label{font-size:.65rem;letter-spacing:.15em;color:rgba(255,255,255,.7);text-transform:uppercase;margin-top:.3rem;}
+
+/* ─── WHY ─── */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+@media(max-width:700px){.why-grid{grid-template-columns:1fr;}}
+.why-card{padding:2.2rem;border:1px solid rgba(200,146,42,.12);background:rgba(200,146,42,.03);transition:all .3s;}
+.why-card:hover{background:rgba(200,146,42,.07);border-color:rgba(200,146,42,.3);transform:translateY(-4px);}
+.why-icon{font-size:2.2rem;margin-bottom:1rem;display:block;}
+.why-card h3{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--gold2);margin-bottom:.5rem;}
+.why-card p{font-size:.87rem;color:var(--muted2);line-height:1.75;}
+
+/* ─── ORDER PROCESS ─── */
+.process-bg{background:linear-gradient(180deg,var(--deep) 0%,#0a0600 100%);padding:6rem 0;}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(200,146,42,.12);margin-top:3rem;}
+@media(max-width:700px){.steps{grid-template-columns:repeat(2,1fr);}}
+.step{background:var(--dark);padding:2.5rem 1.8rem;position:relative;}
+.step-num{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:900;color:rgba(200,146,42,.12);line-height:1;margin-bottom:.5rem;}
+.step-icon{font-size:1.8rem;margin-bottom:.8rem;display:block;}
+.step-title{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--gold2);margin-bottom:.5rem;}
+.step-desc{font-size:.83rem;color:var(--muted2);line-height:1.7;}
+.step::after{content:'→';position:absolute;right:-1rem;top:50%;transform:translateY(-50%);color:rgba(200,146,42,.3);font-size:1.5rem;z-index:2;}
+.step:last-child::after{display:none;}
+@media(max-width:700px){.step::after{display:none;}}
+
+/* ─── CONTACT ─── */
+.contact-bg{
+  background:linear-gradient(135deg,#0E0800,#060400);
+  border-top:1px solid rgba(200,146,42,.2);
+  border-bottom:1px solid rgba(200,146,42,.2);
+  padding:6rem 0;position:relative;overflow:hidden;
+}
+.contact-bg::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(255,140,0,.06),transparent);pointer-events:none;}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;position:relative;}
+@media(max-width:700px){.contact-grid{grid-template-columns:1fr;gap:3rem;}}
+.contact-info h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3rem);font-weight:700;line-height:1.2;margin-bottom:1rem;}
+.contact-info p{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--muted2);line-height:1.8;margin-bottom:2rem;}
+
+.contact-channels{display:flex;flex-direction:column;gap:1rem;}
+.channel{
+  display:flex;align-items:center;gap:1rem;padding:1.2rem 1.5rem;
+  border:1px solid rgba(200,146,42,.18);background:rgba(200,146,42,.04);
+  text-decoration:none;color:var(--cream);transition:all .3s;
+}
+.channel:hover{border-color:var(--gold);background:rgba(200,146,42,.1);transform:translateX(5px);}
+.ch-icon{font-size:1.4rem;flex-shrink:0;}
+.ch-label{font-size:.62rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:.2rem;}
+.ch-value{font-size:.92rem;color:var(--cream);}
+
+.contact-box{
+  padding:2.5rem;
+  background:linear-gradient(135deg,var(--mid),var(--dark));
+  border:1px solid rgba(200,146,42,.25);
+  position:relative;overflow:hidden;
+}
+.contact-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--mango),var(--gold));}
+.contact-box h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--gold2);margin-bottom:1.5rem;}
+.min-order-badge{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 1.2rem;background:rgba(200,146,42,.08);border:1px solid rgba(200,146,42,.2);
+  margin-bottom:1.2rem;
+}
+.mob-label{font-size:.65rem;letter-spacing:.15em;color:var(--muted);text-transform:uppercase;}
+.mob-value{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold2);}
+.features-list{list-style:none;margin-bottom:2rem;}
+.features-list li{display:flex;align-items:center;gap:.7rem;padding:.55rem 0;border-bottom:1px solid rgba(200,146,42,.08);font-size:.88rem;color:var(--muted2);}
+.features-list li::before{content:'✓';color:var(--gold);font-weight:700;flex-shrink:0;}
+
+.insta-btn{
+  display:flex;align-items:center;justify-content:center;gap:.8rem;
+  width:100%;padding:1rem;
+  background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);
+  color:#fff;text-decoration:none;font-size:.85rem;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;transition:all .3s;margin-top:.8rem;
+}
+.insta-btn:hover{opacity:.85;transform:translateY(-2px);box-shadow:0 12px 35px rgba(253,29,29,.3);}
+
+/* ─── FOOTER ─── */
+footer{padding:3rem 2rem;border-top:1px solid rgba(200,146,42,.12);text-align:center;}
+.foot-logo{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--gold);margin-bottom:.4rem;}
+.foot-sub{font-size:.73rem;color:var(--muted);letter-spacing:.12em;margin-bottom:1rem;}
+.foot-links{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;}
+.foot-links a{font-size:.72rem;color:var(--muted);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;transition:color .3s;}
+.foot-links a:hover{color:var(--gold);}
+
+/* ─── ORNAMENT ─── */
+.orn{display:flex;align-items:center;gap:.8rem;margin:1rem 0 2rem;}
+.orn-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(200,146,42,.3));}
+.orn-line.r{background:linear-gradient(90deg,rgba(200,146,42,.3),transparent);}
+.orn-d{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease;}
+.revealed{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>Kesar Mangoes</span><span>Alphonso Mangoes</span><span>Export & Distributor Inquiries Open</span>
+    <span>Farm Fresh · Export Quality · Fast Air Cargo</span><span>USA · Canada · UK · Europe · Australia · New Zealand</span>
+    <span>Minimum Order: 400 Boxes</span><span>Serious Buyers Only – Contact Now</span>
+    <!-- repeat for seamless loop -->
+    <span>Kesar Mangoes</span><span>Alphonso Mangoes</span><span>Export & Distributor Inquiries Open</span>
+    <span>Farm Fresh · Export Quality · Fast Air Cargo</span><span>USA · Canada · UK · Europe · Australia · New Zealand</span>
+    <span>Minimum Order: 400 Boxes</span><span>Serious Buyers Only – Contact Now</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="crown">👑</span>
+    <span>Royal Maharaja Mango</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#varieties">Varieties</a></li>
+    <li><a href="#markets">Markets</a></li>
+    <li><a href="#order">How to Order</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Enquire Now</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="rings"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+  <div class="hero-glow"></div>
+
+  <!-- floating mango particles -->
+  <div class="hero-particles">
+    <div class="particle" style="left:8%;--dur:9s;--delay:0s;">🥭</div>
+    <div class="particle" style="left:20%;--dur:11s;--delay:2s;">🌿</div>
+    <div class="particle" style="left:75%;--dur:8s;--delay:1s;">🥭</div>
+    <div class="particle" style="left:88%;--dur:12s;--delay:3s;">🌿</div>
+    <div class="particle" style="left:50%;--dur:10s;--delay:4s;font-size:1rem;">✨</div>
+  </div>
+
+  <div class="crown-badge">👑</div>
+  <p class="hero-eyebrow">Premium Indian Mangoes · Worldwide Export</p>
+  <h1 class="hero-title">
+    <span class="line1">Royal</span>
+    <span class="line2">Maharaja Mango</span>
+    <span class="line3">Authentic Kesar &amp; Alphonso · Straight from Indian Orchards</span>
+  </h1>
+
+  <div class="hero-flags">
+    <div class="flag-chip"><span>🇮🇳</span> India Origin</div>
+    <div class="flag-chip"><span>🇨🇦</span> Canada</div>
+    <div class="flag-chip"><span>🇺🇸</span> USA</div>
+    <div class="flag-chip"><span>🇬🇧</span> UK</div>
+    <div class="flag-chip"><span>🌍</span> + More</div>
+  </div>
+
+  <p class="hero-tagline">Farm-fresh Kesar &amp; Alphonso mangoes — certified, export-quality, and delivered fast via air cargo to your door, anywhere in the world.</p>
+
+  <div class="hero-btns">
+    <a href="#contact" class="btn-gold">Order Now</a>
+    <a href="https://www.instagram.com/royal_mango_worldwide" target="_blank" class="btn-ghost">Follow on Instagram</a>
+  </div>
+
+  <div class="scroll-cue">
+    <p>Discover More</p>
+    <div class="scroll-bar"></div>
+  </div>
+</div>
+
+<!-- ANNOUNCE BANNER -->
+<div class="announce">
+  <h2>🥭 Now Shipping — Season 2025</h2>
+  <p>Straight from the Mango Orchards of India</p>
+  <div class="varieties-pill">Kesar &amp; Alphonso — Available Now</div>
+</div>
+
+<!-- VARIETIES -->
+<div class="vars-bg" id="varieties">
+  <div class="wrap">
+    <p class="sec-label">Our Signature Selection</p>
+    <h2 class="sec-title">Two Royal <em>Varieties</em></h2>
+    <div class="orn"><div class="orn-line"></div><div class="orn-d"></div><div class="orn-line r"></div></div>
+
+    <div class="vars-grid">
+
+      <!-- Kesar - featured -->
+      <div class="var-card featured reveal">
+        <span class="var-badge">Gujarat's Pride</span>
+        <span class="var-emoji">🟡</span>
+        <div class="var-name">Kesar</div>
+        <div class="var-origin">Gir Somnath &amp; Junagadh, Gujarat · India</div>
+        <p class="var-desc">Named for its stunning saffron-orange pulp, Kesar is nicknamed the "Queen of Mangoes." With a rich, intensely sweet flavour balanced by a gentle tang, it is the most celebrated export mango from Gujarat. Our Kesar is sourced directly from GI-tagged orchards and arrives at export grade — graded, packed, and air-freighted at peak ripeness for unmatched taste.</p>
+        <div class="var-tags">
+          <span class="tag">GI Tagged</span>
+          <span class="tag">Saffron Pulp</span>
+          <span class="tag">Fibreless</span>
+          <span class="tag">Sweet &amp; Tangy</span>
+          <span class="tag">Air Cargo</span>
+        </div>
+        <div style="margin-top:1.5rem;">
+          <span style="font-size:.7rem;letter-spacing:.15em;color:var(--gold);text-transform:uppercase;">Canada Price:</span>
+          <span style="font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--gold2);margin-left:.5rem;">$43 <span style="font-size:.6em;color:var(--muted);">/ box</span></span>
+        </div>
+      </div>
+
+      <!-- Alphonso -->
+      <div class="var-card reveal">
+        <span class="var-badge premium">King of Mangoes</span>
+        <span class="var-emoji">🥭</span>
+        <div class="var-name">Alphonso</div>
+        <div class="var-origin">Ratnagiri &amp; Devgad, Maharashtra · India</div>
+        <p class="var-desc">The world-renowned "King of Mangoes." Alphonso is prized for its deeply aromatic, buttery-smooth flesh and honey-rich sweetness with zero fibre. A GI-protected variety grown in the coastal Konkan belt, our Alphonso is hand-picked at the ideal brix level and packed in ventilated wooden crates for safe international transit.</p>
+        <div class="var-tags">
+          <span class="tag">GI Protected</span>
+          <span class="tag">Honey-Sweet</span>
+          <span class="tag">Aromatic</span>
+          <span class="tag">Fibreless</span>
+        </div>
+        <div style="margin-top:1.5rem;">
+          <span style="font-size:.7rem;letter-spacing:.15em;color:var(--gold);text-transform:uppercase;">Canada Price:</span>
+          <span style="font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--gold2);margin-left:.5rem;">$45 <span style="font-size:.6em;color:var(--muted);">/ box</span></span>
+        </div>
+      </div>
+
+      <!-- Comparison card -->
+      <div class="var-card reveal" style="background:#0a0500;">
+        <span class="var-badge" style="background:rgba(200,146,42,.15);color:var(--gold);">Variety Guide</span>
+        <span class="var-emoji">⚖️</span>
+        <div class="var-name" style="font-size:1.3rem;">Kesar vs Alphonso</div>
+        <div class="var-origin">Which is right for you?</div>
+        <table style="width:100%;margin-top:.8rem;border-collapse:collapse;font-size:.82rem;">
+          <tr style="border-bottom:1px solid rgba(200,146,42,.1);">
+            <td style="padding:.5rem 0;color:var(--muted);width:40%;">Taste</td>
+            <td style="color:var(--muted2);">Sweet + mild tang</td>
+            <td style="color:var(--muted2);">Intensely sweet</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(200,146,42,.1);">
+            <td style="padding:.5rem 0;color:var(--muted);">Colour</td>
+            <td style="color:var(--muted2);">Saffron yellow</td>
+            <td style="color:var(--muted2);">Golden yellow</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(200,146,42,.1);">
+            <td style="padding:.5rem 0;color:var(--muted);">Size</td>
+            <td style="color:var(--muted2);">Medium</td>
+            <td style="color:var(--muted2);">Small-Medium</td>
+          </tr>
+          <tr>
+            <td style="padding:.5rem 0;color:var(--muted);">Best For</td>
+            <td style="color:var(--muted2);">Fresh eating, juice</td>
+            <td style="color:var(--muted2);">Desserts, gifting</td>
+          </tr>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- STATS STRIP -->
+<div class="strip">
+  <div class="strip-item reveal">
+    <span class="strip-icon">📦</span>
+    <div class="strip-num">400+</div>
+    <div class="strip-label">Min. Order (Boxes)</div>
+  </div>
+  <div class="strip-item reveal">
+    <span class="strip-icon">🌍</span>
+    <div class="strip-num">6+</div>
+    <div class="strip-label">Countries Served</div>
+  </div>
+  <div class="strip-item reveal">
+    <span class="strip-icon">✈️</span>
+    <div class="strip-num">24hr</div>
+    <div class="strip-label">Canada Delivery</div>
+  </div>
+  <div class="strip-item reveal">
+    <span class="strip-icon">🌿</span>
+    <div class="strip-num">100%</div>
+    <div class="strip-label">Farm Fresh</div>
+  </div>
+</div>
+
+<!-- MARKETS -->
+<section id="markets">
+  <div class="markets-section">
+    <div class="wrap">
+      <p class="sec-label">Where We Deliver</p>
+      <h2 class="sec-title">Shipping <em>Worldwide</em></h2>
+      <div class="orn"><div class="orn-line"></div><div class="orn-d"></div><div class="orn-line r"></div></div>
+      <div class="markets-grid">
+        <div class="market-card reveal"><span class="market-flag">🇨🇦</span><div class="market-name">Canada</div><div class="market-detail">GTA Delivery · Scarborough Pickup · 24hr</div></div>
+        <div class="market-card reveal"><span class="market-flag">🇺🇸</span><div class="market-name">United States</div><div class="market-detail">Air Cargo · Major Cities</div></div>
+        <div class="market-card reveal"><span class="market-flag">🇬🇧</span><div class="market-name">United Kingdom</div><div class="market-detail">Air Freight · Certified Export</div></div>
+        <div class="market-card reveal"><span class="market-flag">🇪🇺</span><div class="market-name">Europe</div><div class="market-detail">EU Compliant · Phytosanitary Certified</div></div>
+        <div class="market-card reveal"><span class="market-flag">🇦🇺</span><div class="market-name">Australia</div><div class="market-detail">Export Quality · Fast Air Cargo</div></div>
+        <div class="market-card reveal"><span class="market-flag">🇳🇿</span><div class="market-name">New Zealand</div><div class="market-detail">Premium Export Grade</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section>
+  <div class="wrap">
+    <p class="sec-label">Why Choose Us</p>
+    <h2 class="sec-title">The Royal <em>Difference</em></h2>
+    <div class="why-grid">
+      <div class="why-card reveal"><span class="why-icon">🌳</span><h3>Direct from Orchards</h3><p>We source directly from trusted mango farmers in Gujarat and Maharashtra — no middlemen, full traceability, and honest pricing.</p></div>
+      <div class="why-card reveal"><span class="why-icon">✅</span><h3>Certified & Export Quality</h3><p>All mangoes are graded, inspected, and certified. Farm fresh export quality that meets international phytosanitary and food safety standards.</p></div>
+      <div class="why-card reveal"><span class="why-icon">✈️</span><h3>Fast Air Cargo</h3><p>Speed is everything. We use fast air freight to ensure your mangoes arrive fresh, vibrant, and delicious — not overripe from slow shipping.</p></div>
+      <div class="why-card reveal"><span class="why-icon">📦</span><h3>Export-Grade Packaging</h3><p>Specially designed ventilated wooden boxes and padding to protect every mango through long-haul international journeys.</p></div>
+      <div class="why-card reveal"><span class="why-icon">💬</span><h3>Responsive Support</h3><p>Reach Bhavin Shah or Dev directly via WhatsApp or phone. Real people, fast replies, and serious buyer focus — we mean business.</p></div>
+      <div class="why-card reveal"><span class="why-icon">🏆</span><h3>GI-Tagged Varieties</h3><p>Kesar from Gir and Alphonso from Ratnagiri — both GI-certified origins guaranteeing authenticity and premium provenance.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER PROCESS -->
+<div class="process-bg" id="order">
+  <div class="wrap">
+    <p class="sec-label">Simple Process</p>
+    <h2 class="sec-title">How to <em>Order</em></h2>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <span class="step-icon">💬</span>
+        <div class="step-title">Contact Us</div>
+        <p class="step-desc">Reach out via WhatsApp, phone, or Instagram DM. Mention your country, preferred variety, and quantity.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <span class="step-icon">📋</span>
+        <div class="step-title">Get a Quote</div>
+        <p class="step-desc">We'll send you a customised quote based on variety, quantity (min. 400 boxes), and destination country.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <span class="step-icon">✅</span>
+        <div class="step-title">Confirm & Pay</div>
+        <p class="step-desc">Confirm your order, complete payment, and we begin harvesting and packing your fresh mangoes for export.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <span class="step-icon">🚀</span>
+        <div class="step-title">Fast Delivery</div>
+        <p class="step-desc">Your mangoes are airfreighted and delivered. Canada orders can arrive within 24 hours of dispatch.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-bg" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p class="sec-label">Get in Touch</p>
+        <h2 class="sec-title">Serious Buyers — <em>Contact Now</em></h2>
+        <div class="orn"><div class="orn-line"></div><div class="orn-d"></div><div class="orn-line r"></div></div>
+        <p>We deal with serious exporters, distributors, and retailers only. Whether you're ordering for Canada, the UK, USA, or beyond — get in touch today and our team will respond fast.</p>
+
+        <div class="contact-channels">
+          <a href="tel:+16478898529" class="channel">
+            <span class="ch-icon">📞</span>
+            <div>
+              <div class="ch-label">Canada – Call / WhatsApp</div>
+              <div class="ch-value">+1 647-889-8529</div>
+            </div>
+          </a>
+          <a href="tel:+919913168958" class="channel">
+            <span class="ch-icon">📞</span>
+            <div>
+              <div class="ch-label">India – Dev (Call / WhatsApp)</div>
+              <div class="ch-value">+91 99131 68958</div>
+            </div>
+          </a>
+          <a href="tel:+917359988562" class="channel">
+            <span class="ch-icon">👤</span>
+            <div>
+              <div class="ch-label">India – Bhavin Shah</div>
+              <div class="ch-value">+91 73599 88562</div>
+            </div>
+          </a>
+          <a href="https://wa.me/16478898529" target="_blank" class="channel">
+            <span class="ch-icon">💬</span>
+            <div>
+              <div class="ch-label">WhatsApp (Fastest Response)</div>
+              <div class="ch-value">Message us directly</div>
+            </div>
+          </a>
+          <a href="https://www.instagram.com/royal_mango_worldwide" target="_blank" class="channel">
+            <span class="ch-icon">📱</span>
+            <div>
+              <div class="ch-label">Instagram DM for Orders</div>
+              <div class="ch-value">@royal_mango_worldwide</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-box reveal">
+        <h3>👑 Export &amp; Distributor Enquiry</h3>
+        <div class="min-order-badge">
+          <div><div class="mob-label">Minimum Order</div><div class="mob-value">400 Boxes</div></div>
+          <span style="font-size:2rem;">📦</span>
+        </div>
+        <ul class="features-list">
+          <li>Premium Kesar &amp; Alphonso Mangoes</li>
+          <li>Farm Fresh · Straight from Indian Orchards</li>
+          <li>Export Certified Quality</li>
+          <li>Fast Air Cargo Shipping</li>
+          <li>Canada Delivery within 24 Hours</li>
+          <li>GTA Home Delivery Available</li>
+          <li>Scarborough, Brampton Pickup Available</li>
+          <li>Custom Packaging Options</li>
+          <li>Serving: Europe, USA, Australia, New Zealand</li>
+        </ul>
+        <a href="https://wa.me/16478898529?text=Hi%20Royal%20Maharaja%20Mango!%20I%27m%20interested%20in%20placing%20an%20export%20order." target="_blank" class="btn-gold" style="width:100%;text-align:center;display:block;padding:1rem;">
+          💬 WhatsApp to Order
+        </a>
+        <a href="https://www.instagram.com/royal_mango_worldwide" target="_blank" class="insta-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/></svg>
+          DM on Instagram
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">👑 Royal Maharaja Mango</div>
+  <div class="foot-sub">Premium Indian Mangoes · Worldwide Export · Authentic Kesar &amp; Alphonso</div>
+  <div class="foot-links">
+    <a href="#varieties">Varieties</a>
+    <a href="#markets">Markets</a>
+    <a href="#order">How to Order</a>
+    <a href="#contact">Contact</a>
+    <a href="https://www.instagram.com/royal_mango_worldwide" target="_blank">Instagram</a>
+  </div>
+  <p style="font-size:.68rem;color:rgba(139,115,85,.5);margin-top:1.5rem;letter-spacing:.08em;">© 2025 Royal Maharaja Mango. All Rights Reserved.</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){ e.target.classList.add('revealed'); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Nav background on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 80){
+      nav.style.background = 'rgba(14,8,0,0.97)';
+    } else {
+      nav.style.background = 'rgba(14,8,0,0.85)';
+    }
+  });
+</script>
+</body>
+</html>
